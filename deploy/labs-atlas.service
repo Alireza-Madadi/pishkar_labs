@@ -1,0 +1,14 @@
+[Unit]
+Description=Labs world designer
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/labs
+ExecStart=%h/.local/bin/node --import tsx apps/api/src/integrations/atlas-host.ts %h/.config/labs/model.env %h/.local/state/labs/atlas/host.sock
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

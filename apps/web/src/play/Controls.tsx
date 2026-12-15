@@ -89,7 +89,7 @@ export default function Controls({ game, dispatch, compose, busy }: {
     {voice && <Speech message={game.message} speaker={game.selected} />}
     <details><summary>Listen to this chapter with HeyGen</summary>
       <p>{game.scene}</p>
-      <p className="hint">Choosing Read sends the text above to the configured paid OpenRouter service.</p>
+      <p className="hint">Choosing Read sends the text above to the configured speech service.</p>
       <Voice text={game.scene} />
     </details>
     <details><summary>Keys and nearby objects</summary>

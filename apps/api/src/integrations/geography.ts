@@ -7,7 +7,7 @@ type Nearby = Coord & { title: string; dist: number };
 async function wiki<T>(lang: string, query: Record<string, string>): Promise<T> {
   const params = new URLSearchParams({ action: "query", format: "json", ...query });
   const response = await fetch(`https://${lang}.wikipedia.org/w/api.php?${params}`, {
-    signal: AbortSignal.timeout(3500), redirect: "error", headers: { "user-agent": "PishkarLabs/0.1 (https://pishkar.cloud/labs)" }
+    signal: AbortSignal.timeout(3500), redirect: "error", headers: { "user-agent": "WorldEngine/0.1" }
   });
   if (!response.ok) throw Error("Reference unavailable");
   return (await response.json() as { query: T }).query;

@@ -4,7 +4,7 @@
 
 [![status](https://img.shields.io/badge/status-v0.1%20in%20development-1f6f78)](#project-status)
 [![accessibility](https://img.shields.io/badge/accessibility-screen--reader%20first-f2b467)](#accessibility)
-[![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-70888c)](LICENSE)
+[![license](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
 
 Pishkar Labs is an open-source research project and early-stage engine for agent-authored virtual worlds. A person describes a place, a role and a situation in ordinary language; an AI agent turns that request into a structured, rule-checked world. The world then runs on its own clock, with objects that have position and ownership, characters with their own paths, timed events, spatial sound, and choices that change what happens next.
 
@@ -67,7 +67,7 @@ Our long-term ambition includes virtual reality (VR) and augmented reality (AR).
 
 ## Project status
 
-**Version 0.1 is in active development.** The repository is publicly available for inspection, testing and noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+**Version 0.1 is in active development.** The repository is publicly available under the [GNU Affero General Public License v3.0 or later](LICENSE). You may use, study, share and modify it freely; network and distribution uses must follow the AGPL source-sharing terms. A separate commercial license is available for proprietary use; see [Licensing](#licensing).
 
 What that means in practice:
 
@@ -174,9 +174,10 @@ The built preview binds only to `127.0.0.1:4173` by default. Useful environment 
 | `LABS_PREVIEW_KEY_FILE` | Absolute path to an owner-readable secret file outside the repository. When set, every route — pages, assets and API — requires HTTP Basic authentication with username `preview`. |
 | `LABS_ORIGIN` | Externally authenticated HTTPS origin for account services. |
 | `LABS_DATABASE_URL` | Separate Labs PostgreSQL database URL. Apply `apps/api/migrations/001_worlds.sql` there. |
+| `LABS_STATE_DIR` | Local state directory for profiles and preview data (default `~/.local/state/labs`). |
 | `LABS_TELEGRAM_CLIENT_ID`, `LABS_TELEGRAM_CLIENT_SECRET`, `LABS_TELEGRAM_ALLOWED_ID` | Server-only Telegram OIDC test bot configuration. |
-| `LABS_PISHKAR_URL`, `LABS_PISHKAR_TOKEN` | Optional server-side bridge for account and agent mapping. |
-| `LABS_ENABLE_PLAY=yes` | Enables local loopback generation using the existing server-side Pishkar configuration. Requires the local preview origin. |
+| `LABS_BRIDGE_URL`, `LABS_BRIDGE_TOKEN` | Optional server-side bridge for account and agent mapping. |
+| `LABS_ENABLE_PLAY=yes` with `LABS_PLAY_ENV_FILE` | Enables local loopback generation using the model key file at `LABS_PLAY_ENV_FILE` (default `~/.config/labs/model.env`). Requires the local preview origin. |
 | `LABS_ENABLE_TEST_GENERATION=yes` with `LABS_TEST_GENERATION_CEILING` | Opt-in non-production fixture generation through the bridge. |
 
 For a remote host, forward the loopback port through SSH instead of exposing it publicly. Replace `user@your-server` with your own SSH account and host:
@@ -192,13 +193,13 @@ Then open [http://127.0.0.1:4173/labs/](http://127.0.0.1:4173/labs/). In a share
 On Linux with Docker, build and run the authenticated preview on loopback. `LABS_PREVIEW_KEY_FILE` is required inside the container; mount the existing owner-readable secret and run as its owner so permissions stay unchanged.
 
 ```sh
-docker build -t pishkar-labs:preview .
-docker run -d --name pishkar-labs-preview --restart unless-stopped \
+docker build -t labs:preview .
+docker run -d --name labs-preview --restart unless-stopped \
   --user "$(id -u):$(id -g)" --read-only --tmpfs /tmp \
   --cap-drop ALL --security-opt no-new-privileges \
   -p 127.0.0.1:4173:4173 \
-  --mount "type=bind,source=$HOME/.local/state/pishkar-labs/preview.key,target=/run/labs-preview.key,readonly" \
-  -e LABS_PREVIEW_KEY_FILE=/run/labs-preview.key pishkar-labs:preview
+  --mount "type=bind,source=$HOME/.local/state/labs/preview.key,target=/run/labs-preview.key,readonly" \
+  -e LABS_PREVIEW_KEY_FILE=/run/labs-preview.key labs:preview
 ```
 
 ## How a world works
@@ -358,9 +359,9 @@ flowchart TD
 - `apps/web/src/play/` — the main v0.1 world builder (`Play.tsx`, `Controls.tsx`, `Media.tsx`, `MediaView.ts`, `MediaWebGL.ts`, `MediaAudio.ts`, `Voice.tsx`, `Profile.tsx`, `Admin.tsx`).
 - `apps/web/src/i18n.ts` — browser-language preference matching and document language/direction application. Supported locales are intentionally explicit; English is the first shipped locale.
 - `apps/web/src/audio/` — speech helper.
-- `apps/api/` — Fastify server, loopback payments/safety boundary, validation routes, optional accounts, PostgreSQL world repository, BYOA grants, optional bridge and model adapters.
-- `apps/api/src/pishkar/play-model.ts` — server-side model prompt, request reservation, response parsing and the shared experiment ceiling.
-- `apps/api/src/pishkar/voice.ts` — careful HeyGen Voice Turbo synthesis with tariff verification before spending.
+- `apps/api/` — Fastify server, loopback budget/safety boundary, validation routes, optional accounts, PostgreSQL world repository, BYOA grants, optional bridge and model adapters.
+- `apps/api/src/integrations/play-model.ts` — server-side model prompt, request reservation, response parsing and the shared experiment ceiling.
+- `apps/api/src/integrations/voice.ts` — careful HeyGen Voice Turbo synthesis with tariff verification before spending.
 - `packages/contracts/` — shared chapter, snapshot, proposal, atlas and pack data contracts and generated validators.
 - `packages/core/` — deterministic world rules, movement, event clock, context builder, replay, legacy world/expedition code.
 - `packages/simulations/` — educational solver library and reference models.
@@ -458,6 +459,8 @@ If you find a security issue involving credentials, access control or private da
 
 ## Licensing
 
-Pishkar Labs and its original packs are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, copy, modify and distribute the software for any noncommercial purpose free of charge. Commercial use requires a separate commercial license from the copyright holder; contact alireza0x07@gmail.com to obtain one.
+Pishkar Labs and its original packs are licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). Copyright (c) 2026 Alireza Madadi (Pishkar Labs). You may use, copy, modify and distribute the software freely under those terms. If you distribute modified versions or make the software available as a network service, the AGPL requires you to offer the corresponding source under the same license.
+
+Organizations that need to use the software under proprietary terms, without the AGPL's source-sharing obligations, can obtain a separate commercial license from the copyright holder. Contact alireza0x07@gmail.com for commercial licensing.
 
 Dependencies retain their own licenses: React, Fastify, openid-client, node-postgres, Three.js and Vite are MIT; Rapier and Playwright are Apache-2.0; axe-core is MPL-2.0. Check the installed dependency tree and license files at release time because package metadata changes between versions. The educational models are implemented from equations and linked references; the repository does not bundle textbook pages, images or external audio recordings. The media files in `apps/web/public/play/` have their credits recorded in `apps/web/public/play/credits.txt`.

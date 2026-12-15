@@ -57,7 +57,7 @@ export function profiles(file: string) {
       const digest = createHash("sha256").update(input).digest("hex");
       const lease = randomUUID();
       db.prepare("DELETE FROM turns WHERE owner=? AND result IS NULL AND expires<=?").run(owner, Date.now());
-      // One atomic reservation per request; only rows with a validated result cost a credit.
+      // One atomic reservation per request; only rows with a validated result count against the allowance.
       const reserved = db.prepare(`INSERT OR IGNORE INTO turns SELECT ?,?,?,?,?,NULL
         WHERE (SELECT count(*) FROM turns WHERE owner=?)<?`)
         .run(owner, id, digest, lease, Date.now() + 120000, owner, initialBalance);

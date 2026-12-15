@@ -65,15 +65,15 @@ export default function Voice({ text }: { text: string }) {
       if (context && active.current !== context) return;
       stop();
       setState(clip.current ? "ready" : "idle");
-      setMessage(error === 429 ? "The cost or request limit is exhausted." : "Audio playback is unavailable.");
+      setMessage(error === 429 ? "The request limit is exhausted." : "Audio playback is unavailable.");
     }
   }
 
   return <div onKeyDown={event => event.stopPropagation()}>
     <button type="button" aria-disabled={state === "loading"} disabled={!text.trim() || text.length > 4000}
       onClick={() => { if (state !== "loading") void toggle(); }}>
-      {state === "playing" ? "Stop reading" : state === "ready" ? "Play again without cost" :
-        "Read chapter with HeyGen (uses shared credit)"}
+      {state === "playing" ? "Stop reading" : state === "ready" ? "Play again" :
+        "Read chapter with HeyGen"}
     </button>
     <span role="status">{message}</span>
   </div>;

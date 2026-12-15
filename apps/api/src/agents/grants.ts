@@ -3,7 +3,7 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { sessionRoutes } from "../auth/session";
 import type { Worlds } from "../worlds/repository";
 import { execute } from "../../../../packages/core/src/session";
-import type { Bridge } from "../pishkar/client";
+import type { Bridge } from "../integrations/client";
 
 type Proposal = { requestId: string; expectedRevision: number; commands: [{ type: "rename-story"; title: string }] };
 type Grant = {

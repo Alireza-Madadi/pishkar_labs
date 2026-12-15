@@ -104,7 +104,7 @@ test("speech is opt-in and cached; sound and narrow viewport work together", asy
   await page.getByText("Listen to this chapter with HeyGen").click();
   expect(calls).toBe(0);
   await page.getByRole("button", { name: /Read chapter with HeyGen/ }).click();
-  await page.getByText("Play again without cost").click();
+  await page.getByRole("button", { name: "Play again" }).click();
   expect(calls).toBe(1);
   await page.getByLabel("Ambient sound").check();
   const sound = page.waitForResponse("**/play/sea.mp3");

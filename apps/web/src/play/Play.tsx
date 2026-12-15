@@ -98,8 +98,8 @@ export default function Play() {
       show(next);
     } catch (e) {
       const reason = e instanceof Error ? e.message : "";
-      setError(reason === "HTTP 429" ? "The trial budget or request limit is exhausted." :
-        reason === "HTTP 402" ? "The trial credit balance is too low." :
+      setError(reason === "HTTP 429" ? "The preview request limit is exhausted." :
+        reason === "HTTP 402" ? "The preview allowance for this account is exhausted." :
         reason === "HTTP 422" ? "The model did not return a playable world. Try describing the scene more precisely." :
         "The continuation was not received from the model. Your text is preserved; you can keep playing locally.");
     } finally { setBusy(false); }
@@ -107,7 +107,7 @@ export default function Play() {
   return <main ref={main} tabIndex={-1} aria-label={game?.title || "New world"}>
     {!game && <a className="skip" href="#world-form">Skip to world builder</a>}
     <header>
-      <strong>Pishkar Labs</strong>
+      <strong>World Engine</strong>
       <nav aria-label="Sections">
         {game && <button className="link" disabled={busy} onClick={() => {
           setPaused({ title: game.title, file: save(game, Date.now()) });
@@ -136,7 +136,7 @@ export default function Play() {
               }}>{seed.label}</button>)}
           </div>
         </fieldset>
-        <p className="hint">Text is sent to the configured model service. A successful account turn costs one trial credit; no real charge is made in this preview.</p>
+        <p className="hint">Text is sent to the configured model service. Each successful model turn uses one preview allowance.</p>
         <div className="actions"><button disabled={busy}>Build world with model</button></div>
       </form>
     </section> : <>
@@ -146,14 +146,14 @@ export default function Play() {
           placeholder="I ask how I can help…" onChange={e => setAction(e.target.value)} /></label>
         <button disabled={busy}>Submit turn</button>
       </form>
-      <p className="hint">Time pauses while the model answers. Free text and history go to the configured model service; each successful account turn costs one trial credit. Commands starting with / run locally: /forward, /back, /left, /right, /radar, /next, /previous, /approach, /use, /drop, /leave, /inspect, /wait.</p></>}
+      <p className="hint">Time pauses while the model answers. Free text and history go to the configured model service; each successful model turn uses one preview allowance. Commands starting with / run locally: /forward, /back, /left, /right, /radar, /next, /previous, /approach, /use, /drop, /leave, /inspect, /wait.</p></>}
       <details><summary>Events and save game</summary>
         <ol>{game.log.map((text, i) => <li key={i}>{text}</li>)}</ol>
         <p>If you do not pause time, up to one hour passes while you are away. Download the file or save to your account before closing the page.</p>
-        <a download="pishkar-play.json" href={`data:application/json;charset=utf-8,${encodeURIComponent(snapshot!)}`}>Download save file</a>
+        <a download="world-save.json" href={`data:application/json;charset=utf-8,${encodeURIComponent(snapshot!)}`}>Download save file</a>
       </details>
     </>}
-    <div role="status">{busy && "Pishkar is writing the scene…"}</div>
+    <div role="status">{busy && "Writing the scene…"}</div>
     <div role="alert">{error}</div>
     {!busy && <>
       <Profile snapshot={snapshot} restore={restore} />

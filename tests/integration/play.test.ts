@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import { makeServer } from "../../apps/api/src/server";
 import { profiles } from "../../apps/api/src/auth/profiles";
-import { playModel } from "../../apps/api/src/pishkar/play-model";
+import { playModel } from "../../apps/api/src/integrations/play-model";
 import { readChapter } from "../../packages/contracts/src/play";
 
 const origin = "http://127.0.0.1:4173";

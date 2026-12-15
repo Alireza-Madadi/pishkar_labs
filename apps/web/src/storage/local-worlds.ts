@@ -4,7 +4,7 @@ import { turn } from "../../../../packages/core/src/world";
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open("pishkar-labs", 1);
+    const request = indexedDB.open("labs-worlds", 1);
     request.onupgradeneeded = () => request.result.createObjectStore("worlds");
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);

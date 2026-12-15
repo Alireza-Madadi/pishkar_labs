@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-type Settings = { model: string; models: string[]; remaining: number; ceiling: number; reserve: number };
+type Settings = { model: string; models: string[] };
 const endpoint = "/labs/api/v1/play/model";
 
 async function settings(model?: string): Promise<Settings> {
@@ -25,14 +25,12 @@ export default function Admin() {
       setSelected(result.model);
       setMessage(model ? "The model is saved for future turns." : "");
     } catch {
-      setMessage(model ? "The model change was not saved." : "Paid model generation is off or the local preview server is unavailable.");
+      setMessage(model ? "The model change was not saved." : "Model generation is off or the local preview server is unavailable.");
     } finally { setBusy(false); }
   }
   return <details onToggle={event => { if (event.currentTarget.open && !busy) void update(); }}>
     <summary>Model administration for the local preview</summary>
     {current && <>
-      <p>Remaining at the last check: ${current.remaining.toFixed(6)} of ${current.ceiling}.
-        Each turn with the saved model requires at least ${current.reserve} remaining.</p>
       <label>Story model
         <select dir="ltr" value={selected} disabled={busy} onChange={event => setSelected(event.target.value)}>
           {current.models.map(model => <option key={model}>{model}</option>)}

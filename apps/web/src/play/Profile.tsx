@@ -58,8 +58,8 @@ export default function Profile({ snapshot, restore }: Props) {
     if (event.currentTarget.open) void run();
     else { setStatus(undefined); setTitle(""); setReplace(""); }
   }} onKeyDown={event => event.stopPropagation()}>
-    <summary>Account, trial credits and my worlds</summary>
-    <p>Guest play needs no account. Each successful model turn on an account costs one trial credit.</p>
+    <summary>Account and my worlds</summary>
+    <p>Guest play needs no account. Each successful model turn on an account uses one preview allowance.</p>
     {status && "telegram" in status && <>
       <form method="post" onSubmit={event => {
         event.preventDefault();
@@ -87,9 +87,9 @@ export default function Profile({ snapshot, restore }: Props) {
         <p>Telegram sign-in is not enabled in this preview.</p>}
     </>}
     {user && <>
-      <p>Account <bdi>{user.name}</bdi>, balance: {user.balance} trial credits</p>
+      <p>Account <bdi>{user.name}</bdi>, {user.balance} preview turns remaining</p>
       <div className="actions">
-        <button type="button" disabled={busy} onClick={() => void run()}>Refresh balance and worlds</button>
+        <button type="button" disabled={busy} onClick={() => void run()}>Refresh account and worlds</button>
         <button className="secondary" type="button" disabled={busy} onClick={() => void run(async () => {
           await request("/auth/logout", { method: "POST" });
           setStatus(undefined);

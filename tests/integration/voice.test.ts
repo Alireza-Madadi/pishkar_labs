@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { makeServer } from "../../apps/api/src/server";
-import { playModel } from "../../apps/api/src/pishkar/play-model";
+import { playModel } from "../../apps/api/src/integrations/play-model";
 
 const origin = "http://127.0.0.1:4173";
 const model = "heygen/heygen-voice-1-turbo";

@@ -9,13 +9,13 @@ import { sessionRoutes } from "./auth/session";
 import { profileRoutes } from "./auth/profile-routes";
 import type { Login } from "./auth/telegram";
 import { agentGrants } from "./agents/grants";
-import type { Bridge } from "./pishkar/client";
+import type { Bridge } from "./integrations/client";
 import type { Worlds } from "./worlds/repository";
 import { readSnapshot, type Snapshot } from "../../../packages/contracts/src/snapshot";
 import { readStoryProposal } from "../../../packages/contracts/src/proposal";
 
 import { readAtlas } from "../../../packages/contracts/src/atlas";
-import type { Designer } from "./pishkar/atlas-client";
+import type { Designer } from "./integrations/atlas-client";
 import { playRoutes, type Play } from "./play";
 
 type Options = { origin: string; dist?: string; login?: Login; worlds?: Worlds; bridge?: Bridge; previewKey?: string; designer?: Designer; play?: Play; profileFile?: string };
@@ -34,7 +34,7 @@ export async function makeServer({ origin, dist, login, worlds, bridge, previewK
     reply.header("Cache-Control", "no-store").header("X-Content-Type-Options", "nosniff")
       .header("Referrer-Policy", "no-referrer").header("X-Frame-Options", "DENY");
     if (credentials && !timingSafeEqual(credentials, digest(request.headers.authorization ?? ""))) {
-      return reply.header("WWW-Authenticate", 'Basic realm="Pishkar Labs preview"').code(401).send({ error: "Private preview" });
+      return reply.header("WWW-Authenticate", 'Basic realm="Labs preview"').code(401).send({ error: "Private preview" });
     }
     const bearer = request.url.split("?")[0] === `${prefix}/agents/proposals` &&
       request.method === "POST" && !request.headers.origin && !!request.headers.authorization;
