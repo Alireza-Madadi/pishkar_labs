@@ -1,0 +1,12 @@
+.plan/
+planning/
+.env*
+/AGENTS.md
+/agents.md
+/temp.md
+/prompt.md
+node_modules/
+dist/
+playwright-report/
+test-results/
+packages/contracts/src/validators.generated.mjs*

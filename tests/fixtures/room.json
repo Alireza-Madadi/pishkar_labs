@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "room",
+  "title": "آزمون صدای فضایی",
+  "mode": "science",
+  "packId": "room",
+  "packVersion": "1.0.0",
+  "seed": 0,
+  "spawn": { "position": [0, 0, 0], "yawRad": 0 },
+  "entities": [
+    { "id": "near", "kind": "bell", "label": "زنگ نزدیک", "position": [0, 0, -2], "yawRad": 0, "shape": "sphere", "size": [0.4, 0.4, 0.4], "state": {} },
+    { "id": "far", "kind": "bell", "label": "زنگ دور", "position": [4, 0, -6], "yawRad": 0, "shape": "sphere", "size": [0.4, 0.4, 0.4], "state": {} },
+    { "id": "high", "kind": "bell", "label": "زنگ بالا", "position": [-3, 2, -4], "yawRad": 0, "shape": "sphere", "size": [0.4, 0.4, 0.4], "state": {} }
+  ]
+}

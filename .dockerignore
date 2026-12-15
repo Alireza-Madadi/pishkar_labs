@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!apps/
+!apps/**
+!packages/
+!packages/**
+!scripts/
+!scripts/**
+!tests/
+!tests/**
+**/.env*
+**/node_modules
+**/validators.generated.mjs*

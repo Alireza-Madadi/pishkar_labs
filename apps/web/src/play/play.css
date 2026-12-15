@@ -1,0 +1,64 @@
+* { box-sizing:border-box }
+:root { color-scheme:dark; font: 17px/1.85 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#0b171b; color:#f2f4eb }
+body { margin:0; background:radial-gradient(ellipse at 75% 15%,#163238,transparent 65%); min-height:100vh }
+main { width:min(1160px,92%); margin:auto; overflow-wrap:anywhere; padding-bottom:2em }
+main:focus { outline:none }
+header,nav,.options,.actions,.line { display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap }
+header { justify-content:space-between; padding:1.4rem 0 }
+header strong { font-size:1.25rem }
+header strong::before { content:""; display:inline-block; width:.72em; height:.72em; transform:rotate(45deg); margin-inline:5px .8em; border:2px solid #fac380; box-shadow:inset 0 0 0 3px #142c32; background:#fac380 }
+a,.link { color:#9fe0d8; text-underline-offset:.32em }
+.link { padding:0; background:none; text-decoration:underline }
+.hero,.view { border-radius:1.25rem; overflow:hidden; border:1px solid #395259 }
+.hero { background:linear-gradient(90deg,#081719 4%,#09191af7 33%,#0a1a1aca 49%,transparent 84%),url(/labs/play/castle.webp) center/cover; padding:clamp(1.3rem,4vw,3.8rem) }
+.hero form,.hero p { width:min(29rem,100%) }
+.eyebrow { color:#ffce90; font-size:.94rem; font-weight:600; margin:0 }
+h1 { line-height:1.4; font-size:clamp(1.8rem,4vw,3.3rem); margin:.28em 0 }
+p { margin:.6em 0 }
+label { display:block }
+form label { margin-top:.85em; font-weight:600 }
+input,textarea,select,button { font:inherit; max-width:100%; border-radius:.6rem; padding:.62em 1em }
+input:not([type=checkbox]),textarea,select { width:100%; display:block; background:#102529f7; border:1px solid #70888c; color:white; margin-top:.25em }
+textarea { resize:vertical }
+::placeholder { color:#aabdc0 }
+input[type=checkbox] { width:1.15rem; height:1.15rem; vertical-align:middle; accent-color:#8ce5d0 }
+button { font-weight:700; color:#122124; border:0; background:#ffcb86; cursor:pointer }
+button:hover { filter:brightness(1.1) }
+button:disabled { opacity:.65; cursor:wait }
+.secondary { color:#edfffc; background:#193b40; border:1px solid #88b8b2 }
+.hint,small,#keys,footer { font-size:.9rem; color:#bfd1d4 }
+.actions { margin-top:1.2em; gap:.75rem }
+:focus-visible,.surface:focus { outline:3px solid #ffdc80; outline-offset:4px }
+.view { display:grid; grid-template-columns:1.4fr 1fr; direction:ltr; align-items:center; background:#102529 }
+.viewText { padding:1.4em }
+.skip { position:absolute; left:-9999px; top:0 }
+.skip:focus { left:1rem; top:1rem; z-index:10; padding:.5em 1em; background:#ffcb86; color:#122124; border-radius:.5rem }
+.seeds { border:0; padding:0; margin:.9em 0 0 }
+.seeds legend { font-weight:600; padding:0 }
+.seeds .actions { margin-top:.4em }
+.view h1 { font-size:1.9em }
+.surface { margin:1.2em 0; padding:1em 1.3em; border-inline-start:4px solid #94dfcb; background:#163239; border-radius:.5em; white-space:pre-line }
+.surface small { display:block; margin-top:.6em }
+.choices { display:flex; flex-wrap:wrap; gap:.7em }
+.choices button { flex:1 1 12em; text-align:start; border-inline-start:4px solid #ffcb86 }
+.choices small { display:block; font-weight:400 }
+.choices button:disabled { cursor:default; opacity:1; border-color:#70888c }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.signal { position:absolute; inset:auto 3% 3% auto; width:26%; background:#06181cbb; border-radius:1em; fill:#8df2e0 }
+@media(prefers-reduced-motion:no-preference) {
+  .signal rect { transform-origin:center; animation:signal .21s ease-out both }
+  @keyframes signal { 0% { transform:scaleY(.3) } 40% { fill:#ffcc78; transform:scaleY(1.15) } 100% { transform:scaleY(1) } }
+}
+.line { align-items:end; gap:.8rem }
+.line label { flex:1 1 270px; min-width:0 }
+.options,details,footer { padding:1em .3em }
+details { border-bottom:1px solid #385057 }
+summary { color:#abebdf; cursor:pointer }
+details button { margin:.65em 0 }
+[role=alert]:not(:empty),main>[role=status]:not(:empty) { padding:1em; background:#442d1c; color:#ffe2ba }
+@media(max-width:850px) {
+  .view { display:block }
+  .hero { padding-top:10rem; background:linear-gradient(0deg,#0b1c20 55%,#0b1c20f5 70%,transparent 98%),url(/labs/play/castle.webp) top center/100% auto no-repeat }
+  header,nav { gap:.7em }
+  .actions button,.line button { width:100% }
+}

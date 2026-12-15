@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "stem",
+  "version": "1.0.0",
+  "title": "نمونه‌های آزمون محاسبات",
+  "license": "UNLICENSED",
+  "solverIds": ["rapier", "circuit", "chemistry", "geography", "biology"],
+  "scenes": [
+    { "schemaVersion": 1, "id": "fall", "title": "سقوط آزاد / Free fall", "mode": "science", "packId": "stem", "packVersion": "1.0.0", "seed": 0, "spawn": { "position": [0, 0, 0], "yawRad": 0 }, "entities": [
+      { "id": "ball", "kind": "ball", "label": "گوی / Ball", "position": [0, 3, -3], "yawRad": 0, "shape": "sphere", "size": [0.2, 0.2, 0.2], "state": {} }
+    ] },
+    { "schemaVersion": 1, "id": "circuit", "title": "مدار ساده / Simple circuit", "mode": "science", "packId": "stem", "packVersion": "1.0.0", "seed": 0, "spawn": { "position": [0, 0, 0], "yawRad": 0 }, "entities": [
+      { "id": "circuit", "kind": "circuit", "label": "مدار / Circuit", "position": [0, 1, -3], "yawRad": 0, "shape": "box", "size": [2, 0.2, 1], "state": {} }
+    ] },
+    { "schemaVersion": 1, "id": "ph", "title": "اسید و باز / Acids and bases", "mode": "science", "packId": "stem", "packVersion": "1.0.0", "seed": 0, "spawn": { "position": [0, 0, 0], "yawRad": 0 }, "entities": [
+      { "id": "sample", "kind": "sample", "label": "نمونه / Sample", "position": [0, 1, -3], "yawRad": 0, "shape": "cylinder", "size": [1, 0.8, 1], "state": {} }
+    ] },
+    { "schemaVersion": 1, "id": "flow", "title": "آب روی شیب / Water on a slope", "mode": "science", "packId": "stem", "packVersion": "1.0.0", "seed": 0, "spawn": { "position": [0, 0, 0], "yawRad": 0 }, "entities": [
+      { "id": "terrain", "kind": "terrain", "label": "شیب / Slope", "position": [0, 0.5, -3], "yawRad": 0, "shape": "box", "size": [3, 1, 3], "state": {} }
+    ] },
+    { "schemaVersion": 1, "id": "plant", "title": "رشد گیاه / Plant growth", "mode": "science", "packId": "stem", "packVersion": "1.0.0", "seed": 0, "spawn": { "position": [0, 0, 0], "yawRad": 0 }, "entities": [
+      { "id": "plant", "kind": "plant", "label": "گیاه / Plant", "position": [0, 1, -3], "yawRad": 0, "shape": "cylinder", "size": [0.7, 2, 0.7], "state": {} }
+    ] }
+  ]
+}

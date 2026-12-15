@@ -1,0 +1,15 @@
+{
+	admin off
+	auto_https off
+}
+
+http://127.0.0.1:4190 {
+	bind 127.0.0.1
+	@labs path /labs /labs/*
+	handle @labs {
+		reverse_proxy 127.0.0.1:4173
+	}
+	handle {
+		respond 404
+	}
+}

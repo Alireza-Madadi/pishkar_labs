@@ -1,0 +1,69 @@
+Photographs (Wikimedia Commons)
+Resized, center-cropped to 1280 × 720 and encoded as WebP. Each adaptation
+is distributed under the license linked for that image.
+
+castle.webp — AuHaidhausen, Schloss Neuschwanstein (45 mm)
+https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg
+https://creativecommons.org/licenses/by/4.0/
+
+aircraft.webp — FLY!, Lufthansa 737 interior
+https://commons.wikimedia.org/wiki/File:Lufthansa_737_interior.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+forest.webp — anyaka, Hellyer Gorge, Tasmania
+https://commons.wikimedia.org/wiki/File:Hellyer_Gorge,_Tasmania.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+sea.webp — Alvesgaspar, Porto Covo Outubro 2014-3
+https://commons.wikimedia.org/wiki/File:Porto_Covo_Outubro_2014-3.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+city.webp — Dllu, View of Empire State Building from Rockefeller Center New York City dllu (cropped)
+https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+lab.webp — Nalatpohn, MUIC chem lab
+https://commons.wikimedia.org/wiki/File:MUIC_chem_lab.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Recordings
+All excerpts trimmed, faded, level adjusted and encoded as MP3.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Via Blanket (https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md):
+castle.mp3 — mix of Fireplace by ezwa (public domain) and Wind by felix.blume (CC0, edited by Porrumentzio)
+https://soundbible.com/1543-Fireplace.html
+https://freesound.org/people/felix.blume/sounds/217506/
+forest.mp3 — Birds by kvgarlic, edited by Porrumentzio (CC0)
+https://freesound.org/people/kvgarlic/sounds/156826/
+sea.mp3 — Ocean waves by Luftrum, edited by Porrumentzio
+https://freesound.org/people/Luftrum/sounds/48412/
+https://creativecommons.org/licenses/by/4.0/
+city.mp3 — City by gezortenplotz, edited by Porrumentzio
+https://freesound.org/people/gezortenplotz/sounds/44796/
+https://creativecommons.org/licenses/by/3.0/
+
+Freesound (CC0):
+aircraft.mp3 — Airplane cabin ambience / atmosphere Airbus A330-300 by FillSoko
+https://freesound.org/people/FillSoko/sounds/456092/
+lab.mp3 — Laboratory Bubbling by mrspivey
+https://freesound.org/people/mrspivey/sounds/805191/
+ride.mp3 — 65 - Galloping horse Caballo galopando by GiordanoFabricio
+https://freesound.org/people/GiordanoFabricio/sounds/574317/
+walk.mp3 — Hiking Boot Footsteps on Stone by Fission9
+https://freesound.org/people/Fission9/sounds/521590/
+dig.mp3 — shovel.wav by plucinskicasey (mixed with gravel below)
+https://freesound.org/people/plucinskicasey/sounds/516980/
+
+Via Minetest Game (https://github.com/luanti-org/minetest_game/tree/master/mods/default/sounds):
+dig.mp3 — default_gravel_dig.1 by lolamadeus (CC0)
+https://freesound.org/people/lolamadeus/sounds/179341/
+metal.mp3 — default_metal_footstep.1 by mypantsfelldown (CC0)
+https://freesound.org/people/mypantsfelldown/sounds/398937/
+grass.mp3 — default_grass_footstep.1 by Mito551, adapted under
+https://creativecommons.org/licenses/by-sa/3.0/
+
+100 CC0 SFX by rubberduck (CC0)
+https://opengameart.org/content/100-cc0-sfx
+take.mp3: key_open_01; drop.mp3: wooden_01; open.mp3: door_open;
+talk.mp3: bell_02 (conversation cue).
